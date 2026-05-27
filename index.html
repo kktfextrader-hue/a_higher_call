@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Higher Call — English Reading Workbook</title>
+  <meta name="description" content="A modern English reading workbook for Thai students based on the true WWII story of Charlie Brown and Franz Stigler.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Web View App Layout Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1>A Higher Call</h1>
+        <p>When Humanity Won — Workbook</p>
+      </div>
+      <ul class="chapters-list" id="sidebar-chapters">
+        <!-- Chapters list will be populated dynamically by app.js -->
+      </ul>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Sidebar">&#9776;</button>
+        
+        <div class="toolbar-actions">
+          <!-- Theme Toggles -->
+          <div class="theme-selector">
+            <button class="theme-btn active" data-theme="light">Light</button>
+            <button class="theme-btn" data-theme="dark">Dark</button>
+            <button class="theme-btn" data-theme="sepia">Sepia</button>
+          </div>
+          
+          <!-- Font Size Adjustment -->
+          <div class="font-controls">
+            <button class="font-btn" id="font-decrease" title="Decrease Font Size">A-</button>
+            <button class="font-btn" id="font-increase" title="Increase Font Size">A+</button>
+          </div>
+          
+          <!-- Print Button -->
+          <button class="btn-primary" id="print-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Export PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- Reading Viewer Container -->
+      <div class="viewer-container">
+        <div class="viewer-content">
+          
+          <!-- Section 1: Page Title & Quote -->
+          <section class="page-title-section">
+            <div class="page-badge" id="page-badge">PAGE 1 OF 25</div>
+            <h1 class="page-title" id="page-title">Loading Title...</h1>
+            <div class="page-quote" id="page-quote">Loading quote...</div>
+          </section>
+
+          <!-- Section 2: Visual Suggestion & Generated Image -->
+          <section class="illustration-card" id="illustration-card">
+            <div class="illustration-img-container" id="illustration-img-container">
+              <img id="illustration-img" src="" alt="Wartime illustration">
+            </div>
+            <div class="illustration-details">
+              <h3>Visual Element Suggestion</h3>
+              <div class="illustration-meta">
+                <p><span>Scene:</span> <span id="scene-text">...</span></p>
+                <p><span>Composition:</span> <span id="comp-text">...</span></p>
+                <p><span>Art Style:</span> <span id="style-text">...</span></p>
+                <p><span>Mood:</span> <span id="mood-text">...</span></p>
+                <p><span>Color Palette:</span> <span id="palette-text">...</span></p>
+                <p><span>Details:</span> <span id="details-text">...</span></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Reading Passage -->
+          <section class="reading-section">
+            <h2>Reading Passage</h2>
+            <button class="audio-btn" id="audio-btn" title="Listen to pronunciation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              Listen to Passage
+            </button>
+            <div class="reading-passage" id="reading-passage">
+              <!-- Reading text will be rendered dynamically by app.js -->
+            </div>
+          </section>
+
+          <!-- Section 4: Comprehension Questions -->
+          <section class="quiz-section">
+            <h2>Reading Comprehension Questions</h2>
+            <div id="quiz-questions">
+              <!-- Questions will be rendered dynamically by app.js -->
+            </div>
+          </section>
+
+          <!-- Section 5: Discussion & Critical Thinking -->
+          <section class="discussion-section">
+            <h2>Discussion & Critical Thinking</h2>
+            <div id="discussion-corner">
+              <!-- Discussion prompts will be rendered dynamically by app.js -->
+            </div>
+          </section>
+
+          <!-- Section 6: Vocabulary Grid -->
+          <section class="vocab-section">
+            <h2>Vocabulary You Should Know</h2>
+            <div class="vocab-grid" id="vocab-grid">
+              <!-- Vocabulary cards will be rendered dynamically by app.js -->
+            </div>
+          </section>
+
+          <!-- Bottom Prev/Next Controls -->
+          <nav class="page-navigation">
+            <button class="nav-btn" id="prev-btn" disabled>&larr; Previous Chapter</button>
+            <button class="nav-btn" id="next-btn">Next Chapter &rarr;</button>
+          </nav>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Print Layout Container (Hidden on Web Screen View, Displayed in Print Mode) -->
+  <div id="print-area" style="display: none;"></div>
+
+  <!-- Print Dialog Choice Modal Overlay -->
+  <div class="print-dialog-overlay" id="print-dialog-overlay">
+    <div class="print-dialog">
+      <h3>Select Export Range</h3>
+      <p>Configure how you would like to export your reading workbook into PDF format.</p>
+      
+      <div class="print-options">
+        <button class="print-opt-btn" id="print-current-opt">
+          <h4>Print Current Chapter Page</h4>
+          <p>Export only the currently selected chapter page with its questions and vocabulary.</p>
+        </button>
+        <button class="print-opt-btn" id="print-all-opt">
+          <h4>Print Full 25-Chapter Workbook</h4>
+          <p>Generates the complete 25-page workbook layout formatted cleanly for a single PDF export.</p>
+        </button>
+      </div>
+
+      <div class="print-dialog-actions">
+        <button class="btn-secondary" id="cancel-print">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Data and Logic Scripts -->
+  <script src="chapters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
